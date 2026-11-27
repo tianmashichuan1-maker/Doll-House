@@ -1,4 +1,5 @@
 #include "StageSelectScene.h"
+#include "InputManager.h"
 
 StageSelectScene::StageSelectScene()
 {
@@ -11,12 +12,12 @@ StageSelectScene::~StageSelectScene()
 
 void StageSelectScene::Update()
 {
-	if (CheckHitKey(KEY_INPUT_T))
+	if (InputManager::Trigger(KEY_INPUT_T))
 	{
 		SceneManager::ChangeScene("TITLE");
 	}
 
-	if (CheckHitKey(KEY_INPUT_P))
+	if (InputManager::Trigger(KEY_INPUT_P))
 	{
 		SceneManager::ChangeScene("PLAY");
 	}

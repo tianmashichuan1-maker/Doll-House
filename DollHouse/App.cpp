@@ -1,6 +1,7 @@
 #include "App.h"
 #include "SceneManager.h"
 #include "ObjectManager.h"
+#include "InputManager.h"
 #include "Time.h"
 #include <DxLib.h>
 
@@ -15,6 +16,7 @@ void AppUpdate()
 {
 	SceneManager::Update();
 	ObjectManager::Update();
+	InputManager::Update();
 }
 
 void AppDraw()

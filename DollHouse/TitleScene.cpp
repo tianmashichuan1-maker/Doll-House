@@ -1,8 +1,11 @@
 #include "TitleScene.h"
+#include "InputManager.h"
 
 TitleScene::TitleScene()
 {
 	hImage = LoadGraph("Image/Title.png");
+
+	m_select = 0;
 }
 
 TitleScene::~TitleScene()
@@ -11,29 +14,59 @@ TitleScene::~TitleScene()
 
 void TitleScene::Update()
 {
-	if (CheckHitKey(KEY_INPUT_SPACE))
-	{
-		SceneManager::ChangeScene("STAGESELECT");
-	}
 
-	if (CheckHitKey(KEY_INPUT_C))
-	{
-		SceneManager::ChangeScene("GAMECLEAR");
-	}
+    // â∫à⁄ìÆ
+    if (InputManager::Trigger(KEY_INPUT_DOWN) || InputManager::Trigger(KEY_INPUT_S))
+    {
+        m_select++;
+    }
 
-	if (CheckHitKey(KEY_INPUT_ESCAPE)) 
-	{
-		SceneManager::Exit();
-	}
+    // è„à⁄ìÆ
+    if (InputManager::Trigger(KEY_INPUT_UP) || InputManager::Trigger(KEY_INPUT_W))
+    {
+        m_select--;
+    }
+
+    // îÕàÕêßå¿
+    if (m_select < 0) m_select = 1;
+    if (m_select > 1) m_select = 0;
+
+    // åàíË
+    if (InputManager::Trigger(KEY_INPUT_SPACE) || InputManager::Trigger(KEY_INPUT_RETURN))
+    {
+        switch (m_select)
+        {
+        case 0:
+            SceneManager::ChangeScene("STAGESELECT");
+            break;
+
+        case 1:
+            SceneManager::Exit();
+            break;
+        }
+    }
 }
 
 
 void TitleScene::Draw()
 {
-	extern const char* Version();
+    DrawGraph(20, 30, hImage, TRUE);
 
-	DrawGraph(20, 30, hImage, TRUE);
-	DrawString(100, 300, "Push[ESC]Key To Exit", GetColor(255, 255, 255));
-	DrawString(100, 400, "Push [SPACE]Key To StageSelect", GetColor(255, 255, 255));
-	DrawString(100, 500, "Push[C]Key To GameClear", GetColor(255, 255, 255));
+    if (m_select == 0)
+    {
+        DrawString(100, 400, "> GAME START", GetColor(255, 255, 0));
+    }
+    else
+    {
+        DrawString(100, 400, "  GAME START", GetColor(255, 255, 255));
+    }
+
+    if (m_select == 1)
+    {
+        DrawString(100, 450, "> EXIT", GetColor(255, 255, 0));
+    }
+    else
+    {
+        DrawString(100, 450, "  EXIT", GetColor(255, 255, 255));
+    }
 }
