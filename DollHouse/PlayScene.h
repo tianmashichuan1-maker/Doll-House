@@ -13,9 +13,6 @@ public:
 	void Update() override;
 	void Draw() override;
 
-	void UpdatePauseMenu();
-	void DrawPauseMenu();
-
 private:
 	Player* player;
 	Box* box;

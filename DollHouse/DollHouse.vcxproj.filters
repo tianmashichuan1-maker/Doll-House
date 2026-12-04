@@ -88,6 +88,9 @@
     <ClCompile Include="InputManager.cpp">
       <Filter>Library</Filter>
     </ClCompile>
+    <ClCompile Include="MenuSceneBase.cpp">
+      <Filter>Library</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="App.h">
@@ -171,6 +174,9 @@
       <Filter>TitleScene</Filter>
     </ClInclude>
     <ClInclude Include="InputManager.h">
+      <Filter>Library</Filter>
+    </ClInclude>
+    <ClInclude Include="MenuSceneBase.h">
       <Filter>Library</Filter>
     </ClInclude>
   </ItemGroup>

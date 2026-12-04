@@ -1,31 +1,35 @@
 #include "StageSelectScene.h"
-#include "InputManager.h"
+#include "SceneManager.h"
 
 StageSelectScene::StageSelectScene()
 {
 	hImage = LoadGraph("Image/StageSelect.png");
+
+	m_menu.push_back({ "PLAY" });
+	m_menu.push_back({ "TITLE" });
 }
 
 StageSelectScene::~StageSelectScene()
 {
 }
 
-void StageSelectScene::Update()
+void StageSelectScene::ExecuteMenu(int index)
 {
-	if (InputManager::Trigger(KEY_INPUT_T))
-	{
-		SceneManager::ChangeScene("TITLE");
-	}
+    switch (index)
+    {
+    case 0:
+        SceneManager::ChangeScene("PLAY");
+        break;
 
-	if (InputManager::Trigger(KEY_INPUT_P))
-	{
-		SceneManager::ChangeScene("PLAY");
-	}
+    case 1:
+        SceneManager::ChangeScene("TITLE");
+        break;
+    }
 }
+
 
 void StageSelectScene::Draw()
 {
-	DrawGraph(20, 30, hImage, TRUE);
-	DrawString(100, 300, "Push [T]Key To Title", GetColor(255, 255, 255));
-	DrawString(100, 400, "Push [P]Key To Play", GetColor(255, 255, 255));
+    DrawGraph(20, 30, hImage, TRUE);
+    MenuSceneBase::Draw();
 }

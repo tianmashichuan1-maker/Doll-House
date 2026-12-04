@@ -1,25 +1,34 @@
 #include "GameClearScene.h"
+#include "SceneManager.h"
 
 GameClearScene::GameClearScene()
 {
 	hImage = LoadGraph("Image/GameClear.png");
+
+	m_menu.push_back({ "STAGESELECT" });
+	m_menu.push_back({ "TITLE" });
 }
 
 GameClearScene::~GameClearScene()
 {
 }
 
-void GameClearScene::Update()
+void GameClearScene::ExecuteMenu(int index)
 {
-	if (CheckHitKey(KEY_INPUT_T))
-	{
-		SceneManager::ChangeScene("TITLE");
-	}
+    switch (index)
+    {
+    case 0:
+        SceneManager::ChangeScene("STAGESELECT");
+        break;
 
+    case 1:
+        SceneManager::ChangeScene("TITLE");
+        break;
+    }
 }
 
 void GameClearScene::Draw()
 {
-	DrawGraph(20, 30, hImage, TRUE);
-	DrawString(100, 300, "Push [T]Key To Title", GetColor(255, 255, 255));
+    DrawGraph(20, 30, hImage, TRUE);
+    MenuSceneBase::Draw();
 }

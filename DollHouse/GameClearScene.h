@@ -1,13 +1,14 @@
 #pragma once
-#include "SceneBase.h"
+#include "MenuSceneBase.h"
 
-class GameClearScene : public SceneBase
+class GameClearScene : public MenuSceneBase
 {
 public:
 	GameClearScene();
 	~GameClearScene();
-	void Update() override;
 	void Draw() override;
+
 private:
 	int hImage;
+	void ExecuteMenu(int index) override;
 };

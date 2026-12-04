@@ -1,16 +1,16 @@
 #pragma once
-#include "SceneBase.h"
+#include "MenuSceneBase.h"
 
-class TitleScene : public SceneBase
+class TitleScene : public MenuSceneBase
 {
 public:
-	TitleScene();
-	~TitleScene();
-	void Update() override;
-	void Draw() override;
+    TitleScene();
+    ~TitleScene();
+    void Draw() override;
 
 private:
-	int hImage;
 
-	int m_select;
+    int hImage;
+
+    void ExecuteMenu(int index) override;
 };

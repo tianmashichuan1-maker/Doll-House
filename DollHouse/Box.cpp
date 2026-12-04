@@ -4,8 +4,9 @@
 Box::Box()
 {
 	hImage = LoadGraph("image/bird.png");
-	x = 500;
-	y = 250;
+
+    m_x = START_X;
+    m_y = START_Y;
 }
 
 Box::~Box()
@@ -19,14 +20,14 @@ Box::~Box()
 void Box::Reset()
 {
     // î†ÇÃà íuÇèâä˙à íuÇ…ñﬂÇ∑
-    x = 500.0f;
-    y = 250.0f;
+    m_x = START_X;
+    m_y = START_Y;
 }
 
 void Box::Move(float dx, float dy)
 {
-    x += dx;
-    y += dy;
+    m_x += dx;
+    m_y += dy;
 }
 
 void Box::Update()
@@ -36,14 +37,14 @@ void Box::Update()
 RECT Box::GetAABB() const
 {
     RECT rc;
-    rc.left = (int)x;
-    rc.top = (int)y;
-    rc.right = (int)x + 64;
-    rc.bottom = (int)y + 64;
+    rc.left = static_cast<int>(m_x);
+    rc.top = static_cast<int>(m_y);
+    rc.right = static_cast<int>(m_x) + BOX_SIZE;
+    rc.bottom = static_cast<int>(m_y) + BOX_SIZE;
     return rc;
 }
 
 void Box::Draw()
 {
-	DrawRectGraph(x, y, 0, 0, 64, 64, hImage,1);
+    DrawRectGraph(static_cast<int>(m_x), static_cast<int>(m_y), 0, 0, BOX_SIZE, BOX_SIZE, hImage, TRUE);
 }

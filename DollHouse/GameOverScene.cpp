@@ -1,30 +1,35 @@
 #include "GameOverScene.h"
+#include "SceneManager.h"
 
 GameOverScene::GameOverScene()
 {
 	hImage = LoadGraph("Image/GameOver.png");
+
+	m_menu.push_back({ "RETRY" });
+	m_menu.push_back({ "TITLE" });
 }
 
 GameOverScene::~GameOverScene()
 {
 }
 
-void GameOverScene::Update()
+void GameOverScene::ExecuteMenu(int index)
 {
-	if (CheckHitKey(KEY_INPUT_T))
-	{
-		SceneManager::ChangeScene("TITLE");
-	}
+    switch (index)
+    {
+    case 0:
+        SceneManager::ChangeScene("PLAY");
+        break;
 
-	if (CheckHitKey(KEY_INPUT_P)) 
-	{
-		SceneManager::ChangeScene("PLAY");
-	}
+    case 1:
+        SceneManager::ChangeScene("TITLE");
+        break;
+    }
 }
+
 
 void GameOverScene::Draw()
 {
-	DrawGraph(20, 30, hImage, TRUE);
-	DrawString(100, 300, "Push [T]Key To Title", GetColor(255, 255, 255));
-	DrawString(100, 400, "Push [P]Key To Play", GetColor(255, 255, 255));
+    DrawGraph(20, 30, hImage, TRUE);
+    MenuSceneBase::Draw();
 }
