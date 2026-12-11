@@ -5,10 +5,14 @@
 Player::Player()
 {
 	hImage = LoadGraph("image/aoi.png");
-	x = Screen::WIDTH / 2.0f;
-	y = Screen::HEIGHT / 2.0f;
+	gridX = START_GRID_X;
+	gridY = START_GRID_Y;
 	box = nullptr;
 
+	oldD = 0;
+	oldA = 0;
+	oldW = 0;
+	oldS = 0;
 }
 
 Player::~Player()
@@ -22,18 +26,8 @@ Player::~Player()
 // プレイヤーの位置を初期位置に戻す
 void Player::Reset()
 {
-	x = Screen::WIDTH / 2.0f;
-	y = Screen::HEIGHT / 2.0f;
-}
-
-RECT Player::GetAABB() const
-{
-	RECT rc;
-	rc.left = (int)x;
-	rc.top = (int)y;
-	rc.right = (int)x + 64;
-	rc.bottom = (int)y + 64;
-	return rc;
+	gridX = START_GRID_X;
+	gridY = START_GRID_Y;
 }
 
 void Player::SetBox(Box* b)
@@ -48,84 +42,50 @@ void Player::Update()
 	float moveX = 0.0f;
 	float moveY = 0.0f;
 
-	const float SPEED = 6.0f;
+	int d = CheckHitKey(KEY_INPUT_D);
+	int a = CheckHitKey(KEY_INPUT_A);
+	int w = CheckHitKey(KEY_INPUT_W);
+	int s = CheckHitKey(KEY_INPUT_S);
 
-	if (CheckHitKey(KEY_INPUT_D))
+	// 押した瞬間だけ反応
+	if (d && !oldD)
 	{
-		moveX = SPEED;
+		moveX = 1;
+	}
+	else if (a && !oldA)
+	{
+		moveX = -1;
+	}
+	else if (w && !oldW)
+	{
+		moveY = -1;
+	}
+	else if (s && !oldS)
+	{
+		moveY = 1;
 	}
 
-	if (CheckHitKey(KEY_INPUT_A))
-	{
-		moveX = -SPEED;
-	}
-	
-	if (CheckHitKey(KEY_INPUT_W))
-	{
-		moveY = -SPEED;
-	}
-	
-	if (CheckHitKey(KEY_INPUT_S))
-	{
-		moveY = SPEED;
-	}
+	int nextX = gridX + moveX;
+	int nextY = gridY + moveY;
 
-	float walkX = x + moveX;
-	float walkY = y + moveY;
 
-	// 次の位置の当たり判定用の矩形
-	RECT nextPlayerAABB = {
-		(LONG)walkX,
-		(LONG)walkY,
-		(LONG)(walkX + 64),
-		(LONG)(walkY + 64)
-	};
-
-	// Box の AABB を取得
-	RECT boxAABB = box->GetAABB();
-
-	// 当たり判定
-	if (IsHit(nextPlayerAABB, boxAABB))
+	// 箱に当たるか
+	if (nextX == box->GetGridX() &&nextY == box->GetGridY())
 	{
-		// 箱を押す
 		box->Move(moveX, moveY);
-
-		// 箱の移動後の位置を取得
-		boxAABB = box->GetAABB();
-
-		//プレイヤーを箱の端へ補正
-		// 右へ移動
-		if (moveX > 0)
-		{
-			x = (float)boxAABB.left - 64.0f;
-		}
-		// 左へ移動
-		else if (moveX < 0)
-		{
-			x = (float)boxAABB.right;
-		}
-
-		// 下へ移動
-		if (moveY > 0)
-		{
-			y = (float)boxAABB.top - 64.0f;
-		}
-		// 上へ移動
-		else if (moveY < 0)
-		{
-			y = (float)boxAABB.bottom;
-		}
 	}
-	else
-	{
-		// 当たっていないなら普通に移動
-		x = walkX;
-		y = walkY;
-	}
+
+	gridX = nextX;
+	gridY = nextY;
 	
+	// 状態保存
+	oldD = d;
+	oldA = a;
+	oldW = w;
+	oldS = s;
 }
 
 void Player::Draw()
 {
-	DrawRectGraph(x, y, 0, 0, 64, 64, hImage, 1);
+	DrawRectGraph(gridX * TILE_SIZE, gridY * TILE_SIZE, 0, 0, TILE_SIZE, TILE_SIZE, hImage, TRUE);
 }

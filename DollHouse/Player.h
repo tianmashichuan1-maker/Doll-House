@@ -17,22 +17,27 @@ public:
 	//ìñÇΩÇËîªíË
 	RECT GetAABB() const;
 
-private:
-	bool IsHit(const RECT& a, const RECT& b)
-	{
-		return (a.left   < b.right &&
-			a.right  > b.left &&
-			a.top    < b.bottom &&
-			a.bottom > b.top);
-	}
+	int GetGridX() const { return gridX; }
+	int GetGridY() const { return gridY; }
 
 private:
 	int hImage;
 
-	float x;
-	float y;
+	// É}ÉXç¿ïW
+	int gridX;
+	int gridY;
+
+	int oldD;
+	int oldA;
+	int oldW;
+	int oldS;
 
 	Box* box;
+
+	static constexpr int TILE_SIZE = 64;
+
+	static constexpr int START_GRID_X = 15;
+	static constexpr int START_GRID_Y = 8;
 
 };
 

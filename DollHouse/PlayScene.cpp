@@ -10,7 +10,7 @@ PlayScene::PlayScene()
 
 	player->SetBox(box);
 
-	timer.SetTime(3.0f);
+	timer.SetTime(10.0f);
 	timer.Start();
 
 	isPause = false;

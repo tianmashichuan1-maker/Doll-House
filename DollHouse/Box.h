@@ -14,18 +14,20 @@ public:
 	//当たり判定
 	RECT GetAABB() const;
 
+	int GetGridX() const { return gridX; }
+	int GetGridY() const { return gridY; }
+
 private:
 	int hImage;
 
-	// 現在座標
-	float m_x;
-	float m_y;
+	// マス座標
+	int gridX;
+	int gridY;
 
-	// 初期位置
-	static constexpr float START_X = 500.0f;
-	static constexpr float START_Y = 250.0f;
+	// 定数
+	static constexpr int TILE_SIZE = 64;
 
-	// 当たり判定サイズ
-	static constexpr int BOX_SIZE = 64;
+	static constexpr int START_GRID_X = 7;
+	static constexpr int START_GRID_Y = 4;
 };
 

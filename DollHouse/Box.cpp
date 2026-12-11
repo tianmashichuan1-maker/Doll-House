@@ -5,8 +5,8 @@ Box::Box()
 {
 	hImage = LoadGraph("image/bird.png");
 
-    m_x = START_X;
-    m_y = START_Y;
+    gridX = START_GRID_X;
+    gridY = START_GRID_Y;
 }
 
 Box::~Box()
@@ -20,14 +20,14 @@ Box::~Box()
 void Box::Reset()
 {
     // î†ÇÃà íuÇèâä˙à íuÇ…ñﬂÇ∑
-    m_x = START_X;
-    m_y = START_Y;
+    gridX = START_GRID_X;
+    gridY = START_GRID_Y;
 }
 
 void Box::Move(float dx, float dy)
 {
-    m_x += dx;
-    m_y += dy;
+    gridX += dx;
+    gridY += dy;
 }
 
 void Box::Update()
@@ -36,15 +36,24 @@ void Box::Update()
 
 RECT Box::GetAABB() const
 {
-    RECT rc;
-    rc.left = static_cast<int>(m_x);
-    rc.top = static_cast<int>(m_y);
-    rc.right = static_cast<int>(m_x) + BOX_SIZE;
-    rc.bottom = static_cast<int>(m_y) + BOX_SIZE;
+    int pixelX = gridX * TILE_SIZE;
+    int pixelY = gridY * TILE_SIZE;
+
+    RECT rc =
+    {
+        pixelX,
+        pixelY,
+        pixelX + TILE_SIZE,
+        pixelY + TILE_SIZE
+    };
+
     return rc;
 }
 
 void Box::Draw()
 {
-    DrawRectGraph(static_cast<int>(m_x), static_cast<int>(m_y), 0, 0, BOX_SIZE, BOX_SIZE, hImage, TRUE);
+    int pixelX = gridX * TILE_SIZE;
+    int pixelY = gridY * TILE_SIZE;
+
+    DrawRectGraph(pixelX, pixelY, 0, 0, TILE_SIZE, TILE_SIZE, hImage, TRUE);
 }
