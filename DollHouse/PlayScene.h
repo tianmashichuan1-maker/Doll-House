@@ -14,13 +14,17 @@ public:
 	void Draw() override;
 
 private:
-	Player* player;
-	Box* box;
-	Timer timer;
+    Player* _player;
+    Box* _box;
+    Timer _timer;
 
-	// ポーズ管理
-	bool isPause = false;
+    //時間制限
+    static constexpr float TimeLimitSeconds = 10.0f;
 
-	// メニュー選択
-	int pauseSelect = 0;
+    static constexpr int PauseAlpha = 180;
+
+    // ポーズ状態
+    bool _isPaused = false;
+
+    int _oldEsc = 0;
 };
