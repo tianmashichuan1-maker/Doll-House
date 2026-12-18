@@ -4,88 +4,96 @@
 
 Player::Player()
 {
-	hImage = LoadGraph("image/aoi.png");
-	gridX = START_GRID_X;
-	gridY = START_GRID_Y;
-	box = nullptr;
+	_hImage = LoadGraph("image/aoi.png");
+	_gridX = StartGridX;
+	_gridY = StartGridY;
+	_box = nullptr;
 
-	oldD = 0;
-	oldA = 0;
-	oldW = 0;
-	oldS = 0;
+	_oldD = 0;
+	_oldA = 0;
+	_oldW = 0;
+	_oldS = 0;
 }
 
 Player::~Player()
 {
-	if (hImage != -1)
+	if (_hImage != -1)
 	{
-		DeleteGraph(hImage);
+		DeleteGraph(_hImage);
 	}
 }
 
 // プレイヤーの位置を初期位置に戻す
 void Player::Reset()
 {
-	gridX = START_GRID_X;
-	gridY = START_GRID_Y;
+	_gridX = StartGridX;
+	_gridY = StartGridY;
+
+	/*_oldD = 0;
+	_oldA = 0;
+	_oldW = 0;
+	_oldS = 0;*/
 }
 
-void Player::SetBox(Box* b)
+void Player::SetBox(Box* targetBox)
 {
-	box = b;
+	_box = targetBox;
 }
 
 void Player::Update()
 {
-	if (box == nullptr) return;
+	if (_box == nullptr)
+	{
+		return;
+	}
 
-	float moveX = 0.0f;
-	float moveY = 0.0f;
+	int moveX = 0;
+	int moveY = 0;
 
-	int d = CheckHitKey(KEY_INPUT_D);
-	int a = CheckHitKey(KEY_INPUT_A);
-	int w = CheckHitKey(KEY_INPUT_W);
-	int s = CheckHitKey(KEY_INPUT_S);
+	int keyD = CheckHitKey(KEY_INPUT_D);
+	int keyA = CheckHitKey(KEY_INPUT_A);
+	int keyW = CheckHitKey(KEY_INPUT_W);
+	int keyS = CheckHitKey(KEY_INPUT_S);
 
 	// 押した瞬間だけ反応
-	if (d && !oldD)
+	if (keyD && !_oldD)
 	{
 		moveX = 1;
 	}
-	else if (a && !oldA)
+	else if (keyA && !_oldA)
 	{
 		moveX = -1;
 	}
-	else if (w && !oldW)
+	else if (keyW && !_oldW)
 	{
 		moveY = -1;
 	}
-	else if (s && !oldS)
+	else if (keyS && !_oldS)
 	{
 		moveY = 1;
 	}
 
-	int nextX = gridX + moveX;
-	int nextY = gridY + moveY;
+	int nextX = _gridX + moveX;
+	int nextY = _gridY + moveY;
 
 
 	// 箱に当たるか
-	if (nextX == box->GetGridX() &&nextY == box->GetGridY())
+	if (nextX == _box->GetGridX() &&nextY == _box->GetGridY())
 	{
-		box->Move(moveX, moveY);
+		_box->Move(moveX, moveY);
 	}
 
-	gridX = nextX;
-	gridY = nextY;
+	_gridX = nextX;
+	_gridY = nextY;
 	
 	// 状態保存
-	oldD = d;
-	oldA = a;
-	oldW = w;
-	oldS = s;
+	_oldD = keyD;
+	_oldA = keyA;
+	_oldW = keyW;
+	_oldS = keyS;
 }
 
 void Player::Draw()
 {
-	DrawRectGraph(gridX * TILE_SIZE, gridY * TILE_SIZE, 0, 0, TILE_SIZE, TILE_SIZE, hImage, TRUE);
+	DrawRectGraph(_gridX * TileSize, _gridY * TileSize, 0, 0, TileSize, TileSize, _hImage, TRUE);
 }

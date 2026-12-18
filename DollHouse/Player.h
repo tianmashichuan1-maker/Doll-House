@@ -12,32 +12,29 @@ public:
 	void Draw() override;
 	void Reset();
 
-	void SetBox(Box* b);
+	void SetBox(Box* targetBox);
 
-	//ìñÇΩÇËîªíË
-	RECT GetAABB() const;
-
-	int GetGridX() const { return gridX; }
-	int GetGridY() const { return gridY; }
+	int GetGridX() const { return _gridX; }
+	int GetGridY() const { return _gridY; }
 
 private:
-	int hImage;
+	int _hImage;
 
 	// É}ÉXç¿ïW
-	int gridX;
-	int gridY;
+	int _gridX;
+	int _gridY;
 
-	int oldD;
-	int oldA;
-	int oldW;
-	int oldS;
+	int _oldD;
+	int _oldA;
+	int _oldW;
+	int _oldS;
 
-	Box* box;
+	Box* _box;
 
-	static constexpr int TILE_SIZE = 64;
+	static constexpr int TileSize = 64;
 
-	static constexpr int START_GRID_X = 15;
-	static constexpr int START_GRID_Y = 8;
+	static constexpr int StartGridX = 15;
+	static constexpr int StartGridY = 8;
 
 };
 

@@ -4,9 +4,6 @@
 
 Timer::Timer()
 {
-    limitTime = 0.0f;
-    remainingTime = 0.0f;
-    isOperation = false;
 }
 
 Timer::~Timer()
@@ -16,66 +13,71 @@ Timer::~Timer()
 void Timer::Update()
 {
     // 停止中ならカウントしない
-    if (!isOperation)
+    if (!_isRunning)
     {
         return;
     }
 
     // 残り時間から1フレーム分の時間を引く
-    remainingTime -= Time::DeltaTime();
+    _remainingTime -= Time::DeltaTime();
 
     // 0秒未満にならないようにする
-    if (remainingTime <= 0.0f)
+    if (_remainingTime <= 0.0f)
     {
-        remainingTime = 0.0f;
-        isOperation = false;
+        _remainingTime = 0.0f;
+        _isRunning = false;
     }
 }
 
 void Timer::Start()
 {
     // タイムアップ済みなら開始しない
-    if (remainingTime <= 0.0f)
+    if (_remainingTime <= 0.0f)
     {
         return;
     }
 
-    isOperation = true;
+    _isRunning = true;
 }
 
 void Timer::Stop()
 {
-    isOperation = false;
+    _isRunning = false;
 }
 
-void Timer::SetTime(float time)
+void Timer::SetTime(float timeSeconds)
 {
-    limitTime = time;
-    remainingTime = time;
+    if (timeSeconds < 0.0f)
+    {
+        timeSeconds = 0.0f;
+    }
+
+    _limitTime = timeSeconds;
+    _remainingTime = timeSeconds;
 }
 
 void Timer::Reset()
 {
-    remainingTime = limitTime;
-    isOperation = false;
+    _remainingTime = _limitTime;
+    _isRunning = false;
 }
 
 float Timer::GetRemainingTime() const
 {
-    return remainingTime;
+    return _remainingTime;
 }
 
 int Timer::GetRemainingSeconds() const
 {
-    return static_cast<int>(ceilf(remainingTime));
+    return static_cast<int>(ceilf(_remainingTime));
 }
 
 bool Timer::IsTimeUp() const
 {
-    return remainingTime <= 0.0f;
+    return _remainingTime <= 0.0f;
 }
 
 void Timer::Draw()
 {
-    DrawFormatString(500,20,GetColor(255, 255, 255),"TIME : %d",GetRemainingSeconds());
+    DrawFormatString(DrawX,DrawY,GetColor(255, 255, 255),"TIME : %d",GetRemainingSeconds());
 }

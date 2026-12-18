@@ -3,31 +3,31 @@
 
 Box::Box()
 {
-	hImage = LoadGraph("image/bird.png");
+	_hImage = LoadGraph("image/bird.png");
 
-    gridX = START_GRID_X;
-    gridY = START_GRID_Y;
+    _gridX = StartGridX;
+    _gridY = StartGridY;
 }
 
 Box::~Box()
 {
-    if (hImage != -1)
+    if (_hImage != -1)
     {
-        DeleteGraph(hImage);
+        DeleteGraph(_hImage);
     }
 }
 
 void Box::Reset()
 {
-    // 箱の位置を初期位置に戻す
-    gridX = START_GRID_X;
-    gridY = START_GRID_Y;
+    // リスタート時に箱を初期配置へ戻すため
+    _gridX = StartGridX;
+    _gridY = StartGridY;
 }
 
-void Box::Move(float dx, float dy)
+void Box::Move(int dx, int dy)
 {
-    gridX += dx;
-    gridY += dy;
+    _gridX += dx;
+    _gridY += dy;
 }
 
 void Box::Update()
@@ -36,24 +36,24 @@ void Box::Update()
 
 RECT Box::GetAABB() const
 {
-    int pixelX = gridX * TILE_SIZE;
-    int pixelY = gridY * TILE_SIZE;
+    int pixelX = _gridX * TileSize;
+    int pixelY = _gridY * TileSize;
 
-    RECT rc =
+    RECT collisionRect =
     {
         pixelX,
         pixelY,
-        pixelX + TILE_SIZE,
-        pixelY + TILE_SIZE
+        pixelX + TileSize,
+        pixelY + TileSize
     };
 
-    return rc;
+    return collisionRect;
 }
 
 void Box::Draw()
 {
-    int pixelX = gridX * TILE_SIZE;
-    int pixelY = gridY * TILE_SIZE;
+    int pixelX = _gridX * TileSize;
+    int pixelY = _gridY * TileSize;
 
-    DrawRectGraph(pixelX, pixelY, 0, 0, TILE_SIZE, TILE_SIZE, hImage, TRUE);
+    DrawRectGraph(pixelX, pixelY, 0, 0, TileSize, TileSize, _hImage, TRUE);
 }

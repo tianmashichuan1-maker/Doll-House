@@ -9,25 +9,25 @@ public:
 	void Update() override;
 	void Draw() override;
 	void Reset();
-	void Move(float dx, float dy);
+	void Move(int dx, int dy);
 
 	//ìñÇΩÇËîªíË
 	RECT GetAABB() const;
 
-	int GetGridX() const { return gridX; }
-	int GetGridY() const { return gridY; }
+	int GetGridX() const { return _gridX; }
+	int GetGridY() const { return _gridY; }
 
 private:
-	int hImage;
+	int _hImage;
 
 	// É}ÉXç¿ïW
-	int gridX;
-	int gridY;
+	int _gridX;
+	int _gridY;
 
 	// íËêî
-	static constexpr int TILE_SIZE = 64;
+	static constexpr int TileSize = 64;
 
-	static constexpr int START_GRID_X = 7;
-	static constexpr int START_GRID_Y = 4;
+	static constexpr int StartGridX = 7;
+	static constexpr int StartGridY = 4;
 };
 
